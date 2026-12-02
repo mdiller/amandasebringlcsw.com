@@ -5,10 +5,14 @@
 	"description": "Amanda Sebring, LCSW - private practice website",
 	"scripts": {
 		"start": "eleventy --serve",
+		"dev": "eleventy --serve",
 		"build": "eleventy"
 	},
 	"devDependencies": {
 		"@11ty/eleventy": "^3.0.0",
 		"@resvg/resvg-js": "^2.6.2"
+	},
+	"dependencies": {
+		"tweakpane": "^4.0.5"
 	}
 }

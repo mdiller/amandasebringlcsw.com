@@ -1,71 +1,11 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-	<meta charset="UTF-8">
-	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-	<title>{{ title }} | Amanda Sebring, LCSW</title>
-	<link rel="stylesheet" href="{{ '/style.css' | url | bust }}">
-	<link href="https://fonts.googleapis.com/css?family=Open+Sans|Lato|Roboto|Source+Sans+Pro" rel="stylesheet">
-	<meta property="og:title" content="Amanda Sebring, LCSW">
-	<meta property="og:image" content="https://amandasebringlcsw.com/images/amanda.jpg">
-	<meta property="og:description" content="Mental health counselor for adolescents and adults">
-</head>
+---
+layout: landing.njk
+pagebox: true
+---
+<main id="pagebox">
+	{{ content | safe }}
+</main>
 
-<body>
-<div id="page">
-
-	<div id="banner">
-		<a href="{{ '/contact/' | url }}">
-			Accepting new patients
-		</a>
-	</div>
-
-	<div id="title">
-		<div>
-			<h1><a href="{{ '/' | url }}">Amanda Sebring, LCSW</a></h1>
-			<div id="minititle">Mental Health Counselor</div>
-		</div>
-	</div>
-
-	<div id="navbarcontainer">
-		<nav id="navbar">
-			<div>
-				<a href="{{ '/' | url }}" class="{{ 'active' if page.url == '/' }}">Home</a>
-				<a href="{{ '/services/' | url }}" class="{{ 'active' if page.url == '/services/' }}">Services</a>
-				<a href="{{ '/about/' | url }}" class="{{ 'active' if page.url == '/about/' }}">About Me</a>
-				<a href="{{ '/myapproach/' | url }}" class="{{ 'active' if page.url == '/myapproach/' }}">My Approach</a>
-				<a href="{{ '/pricing/' | url }}" class="{{ 'active' if page.url == '/pricing/' }}">Pricing & Insurance</a>
-				<a href="{{ '/contact/' | url }}" class="{{ 'active' if page.url == '/contact/' }}">Contact Me</a>
-				<a href="{{ '/faq/' | url }}" class="{{ 'active' if page.url == '/faq/' }}">FAQ</a>
-			</div>
-		</nav>
-	</div>
-
-	{# TODO: FIX THE NAVBAR TO BEHAVE WELL ON MOBILE (HAMBURGER PROLLY) #}
-
-	<div id="content">
-
-		{{ content | safe }}
-
-	</div>
-
-	<div id="footer">
-		<a href="https://github.com/mdiller/amandasebringlcsw.com">Copyright {% year %}</a>
-	</div>
-
-<script>
-const observer = new IntersectionObserver((entries) => {
-	entries.forEach((entry) => {
-		if (entry.isIntersecting) {
-			entry.target.classList.add('is-visible');
-			observer.unobserve(entry.target); // animate once
-		}
-	});
-}, { threshold: 0.2 });
-
-document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
-</script>
-
+<div id="sitefooter">
+	<a href="https://github.com/mdiller/amandasebringlcsw.com">Copyright {% year %}</a>
 </div>
-</body>
-</html>
