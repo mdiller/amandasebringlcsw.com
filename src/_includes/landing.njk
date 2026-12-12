@@ -37,7 +37,7 @@
 		}
 		#landingnav .links a {
 			color: white; text-decoration: none; font-size: calc(0.95rem * var(--nav-scale, 1) * var(--ui, 1)); padding: calc(4px * var(--nav-scale, 1)) 0;
-			border-bottom: 2px solid transparent;
+			border-bottom: 2px solid transparent; font-family: var(--nav-font, inherit);
 		}
 		#landingnav .links a:hover, #landingnav .links a.active { border-bottom-color: white; }
 		#landingnav.wholebar {
@@ -50,14 +50,24 @@
 
 		#pagebox {
 			width: min(1000px, 92vw); margin: 24px auto; padding: calc(32px * var(--ui, 1)) calc(36px * var(--ui, 1));
-			background: rgba(20, 20, 20, 0.6); backdrop-filter: blur(4px);
-			font-size: calc(1rem * var(--ui, 1)); color: white;
+			background: rgba(20, 20, 20, var(--content-opacity, 0.6)); backdrop-filter: blur(4px); border-radius: var(--modality-radius, 16px);
+			font-size: calc(1rem * var(--ui, 1) * var(--content-text-scale, 1)); color: var(--content-text, #dcdcdc);
 		}
-		#pagebox h1, #pagebox h2, #pagebox h3, #pagebox h4 { color: white; border-color: white; }
+		#pagebox { font-family: var(--content-text-font, Open Sans, Lato, Arial, sans-serif); }
+		#pagebox h1, #pagebox h2 { font-family: var(--content-heading-font, Arial, Helvetica, sans-serif); }
+		#pagebox h3, #pagebox h4 { font-family: var(--content-heading-font, inherit); }
+		#pagebox h1, #pagebox h2, #pagebox h3, #pagebox h4 { font-weight: var(--content-heading-weight, 400); color: var(--content-heading, white); border-color: var(--content-heading, white); }
 		#pagebox a { color: #b9d9b5; }
-		#pagebox section.callout, #pagebox .faq-item { color: var(--text-color); }
-		#pagebox section.callout a, #pagebox .faq-item a { color: var(--darksage-color); }
+		#pagebox section.callout, #pagebox .faq-item { color: var(--content-text, #dcdcdc); background: rgba(20, 20, 20, var(--card-opacity, 0.6)); }
 		#pagebox .service-image .caption { color: #ccc; }
+		/* Modality cards: the block itself is the card, and the heading panel is a darker part of it */
+		#pagebox .service-block.modality { gap: 0; padding: 0; align-items: stretch; background: rgba(20, 20, 20, var(--card-opacity, 0.6)); overflow: hidden; }
+		#pagebox .service-block.modality { border-radius: var(--modality-radius, 16px); }
+		#pagebox .modality section.callout { background: none; height: 100%; }
+		#pagebox .modality .service-header { display: flex; align-items: center; justify-content: center; padding: 20px; background: var(--modality-header-bg, #172315); }
+		#pagebox .modality .service-header h3 { margin: 0; }
+		@media only screen and (max-width: 768px) {
+			#pagebox .modality .service-header { flex: none; width: 100%; }		}
 		#sitefooter { text-align: center; padding: 8px 0 24px; font-size: 0.8rem; }
 		#sitefooter a { color: rgba(255, 255, 255, 0.6); text-decoration: none; }
 		#sitefooter a:hover { text-decoration: underline; }
@@ -148,23 +158,40 @@ const images = [
 ];
 const defaults = {
 	image: images[5], size: 'cover', zoom: 100, x: 17, y: 7,
-	repeat: 'no-repeat', shade: 9, title: 145, logo: 72, ui: 105, nav: 140, anchor: 'bottom-left', boxx: 3, boxy: 3, boxtext: 130, box: 810, font: 'Bold Italic', color: '#222222', flipx: true, hidelogo: true, flipy: false, titleanchor: 'right', titlecolor: 'green', titlecustom: '#2b3f33', wholebar: false
+	repeat: 'no-repeat', shade: 9, title: 145, logo: 72, ui: 105, nav: 140, anchor: 'bottom-left', boxx: 3, boxy: 3, boxtext: 130, box: 810, font: 'Georgia', color: '#222222', flipx: true, hidelogo: true, flipy: false, titleanchor: 'right', titlecolor: 'green', titlecustom: '#2b3f33', wholebar: false, contentopacity: 80, cardopacity: 60, textcolor: '#dcdcdc', headingcolor: '#ffffff', noanim: true, modalityheader: '#000000', modalityheaderopacity: 30, modalityradius: 16, headingfont: 'Palatino', textfont: 'Garamond', navfont: 'Palatino', contenttextsize: 100, boldheadings: false
 };
 const fontBase = "{{ '/fonts/tt-chocolates/' | url }}";
 const fonts = ['Extralight', 'Extralight Italic', 'Light', 'Light Italic', 'Regular', 'Italic', 'Medium', 'Medium Italic',
 	'Demibold', 'Demibold Italic', 'Bold', 'Bold Italic', 'Extrabold', 'Extrabold Italic'];
+const systemFonts = {
+	'Arial': 'Arial, sans-serif', 'Helvetica': 'Helvetica, Arial, sans-serif', 'Verdana': 'Verdana, sans-serif',
+	'Tahoma': 'Tahoma, sans-serif', 'Trebuchet MS': '"Trebuchet MS", sans-serif', 'Segoe UI': '"Segoe UI", sans-serif',
+	'Calibri': 'Calibri, sans-serif', 'Georgia': 'Georgia, serif', 'Times New Roman': '"Times New Roman", Times, serif',
+	'Palatino': '"Palatino Linotype", Palatino, serif', 'Garamond': 'Garamond, serif', 'Courier New': '"Courier New", monospace',
+	'Impact': 'Impact, sans-serif', 'Comic Sans MS': '"Comic Sans MS", cursive',
+	'Generic Sans-serif': 'sans-serif', 'Generic Serif': 'serif', 'Generic Monospace': 'monospace', 'Generic Cursive': 'cursive'
+};
 const fontStyle = document.createElement('style');
 fontStyle.textContent = fonts.map((f) => `@font-face { font-family: "TTC ${f}"; src: url("${fontBase}tt-chocolates-${f.toLowerCase().replace(' ', '-')}.otf"); font-display: swap; }`).join(' ');
 document.head.appendChild(fontStyle);
-const bg = document.getElementById('bg');
-const shade = document.getElementById('bgshade');
 const $ = (id) => document.getElementById(id);
+let pane, bZoom, bTitleCustom;
+let paneFolders = [];
 let state = { ...defaults };
 try { state = { ...defaults, ...JSON.parse(localStorage.getItem('bgState') || '{}') }; } catch (e) {}
 if (!images.includes(state.image)) state.image = defaults.image;
-if (!fonts.includes(state.font)) state.font = defaults.font;
+const validFont = (f) => f === 'default' || fonts.includes(f) || f in systemFonts;
+const fontCss = (f) => systemFonts[f] || `"TTC ${f}", Arial, sans-serif`;
+if (!validFont(state.font) || state.font === 'default') state.font = defaults.font;
+if (!validFont(state.headingfont)) state.headingfont = defaults.headingfont;
+if (!validFont(state.textfont)) state.textfont = defaults.textfont;
+if (!validFont(state.navfont)) state.navfont = defaults.navfont;
 
 function apply() {
+	// Looked up each time (not cached) so this still works after a hot reload swaps the DOM
+	const bg = $('bg');
+	const shade = $('bgshade');
+	document.documentElement.classList.toggle('no-anim', state.noanim);
 	bg.style.backgroundImage = `url("${base}${state.image}")`;
 	bg.style.backgroundSize = state.size === 'zoom' ? `${state.zoom}% auto` : state.size;
 	bg.style.backgroundPosition = `${state.x}% ${state.y}%`;
@@ -172,7 +199,7 @@ function apply() {
 	bg.style.backgroundColor = state.color;
 	bg.style.transform = `scale(${state.flipx ? -1 : 1}, ${state.flipy ? -1 : 1})`;
 	shade.style.background = `rgba(0, 0, 0, ${state.shade / 100})`;
-	document.documentElement.style.setProperty('--title-font', `"TTC ${state.font}", Arial, sans-serif`);
+	document.documentElement.style.setProperty('--title-font', systemFonts[state.font] || `"TTC ${state.font}", Arial, sans-serif`);
 	const [av, ah] = state.anchor.split('-');
 	const heroEl = $('hero');
 	if (heroEl) {
@@ -191,14 +218,29 @@ function apply() {
 	$('landingnav').classList.toggle('wholebar', state.wholebar);
 	$('landingnav').dataset.title = state.titleanchor;
 	document.documentElement.style.setProperty('--title-color', state.titlecolor === 'white' ? '#ffffff' : state.titlecolor === 'custom' ? state.titlecustom : '#2b3f33');
-	bTitleCustom.hidden = state.titlecolor !== 'custom';
+	if (bTitleCustom) bTitleCustom.hidden = state.titlecolor !== 'custom';
+	document.documentElement.style.setProperty('--content-opacity', state.contentopacity / 100);
+	document.documentElement.style.setProperty('--card-opacity', state.cardopacity / 100);
+	document.documentElement.style.setProperty('--content-text', state.textcolor);
+	document.documentElement.style.setProperty('--content-heading', state.headingcolor);
+	document.documentElement.style.setProperty('--modality-radius', state.modalityradius + 'px');
+	document.documentElement.style.setProperty('--content-text-scale', state.contenttextsize / 100);
+	document.documentElement.style.setProperty('--content-heading-weight', state.boldheadings ? 700 : 400);
+	for (const [prop, key] of [['--content-heading-font', 'headingfont'], ['--content-text-font', 'textfont'], ['--nav-font', 'navfont']]) {
+		if (state[key] === 'default') document.documentElement.style.removeProperty(prop);
+		else document.documentElement.style.setProperty(prop, fontCss(state[key]));
+	}
+	const mh = /^#([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})$/i.exec(state.modalityheader);
+	document.documentElement.style.setProperty('--modality-header-bg', mh
+		? `rgba(${parseInt(mh[1], 16)}, ${parseInt(mh[2], 16)}, ${parseInt(mh[3], 16)}, ${state.modalityheaderopacity / 100})`
+		: state.modalityheader);
 	document.documentElement.style.setProperty('--nav-scale', state.nav / 100);
 	document.documentElement.style.setProperty('--ui', state.ui / 100);
 	document.documentElement.style.setProperty('--boxtext-scale', state.boxtext / 100);
 	document.documentElement.style.setProperty('--title-scale', state.title / 100);
 	document.documentElement.style.setProperty('--logo-size', state.logo);
 	document.documentElement.style.setProperty('--box-width', state.box);
-	bZoom.disabled = state.size !== 'zoom';
+	if (bZoom) bZoom.disabled = state.size !== 'zoom';
 	try { localStorage.setItem('bgState', JSON.stringify(state)); } catch (e) {}
 }
 
@@ -209,10 +251,20 @@ images.forEach((name, i) => {
 });
 const fontOptions = {};
 fonts.forEach((f) => { fontOptions['TT Chocolates ' + f] = f; });
+Object.keys(systemFonts).forEach((f) => { fontOptions[f + ' (built-in)'] = f; });
 
+// Built in a function so it can be rebuilt after a hot reload wipes the panel's DOM.
+// `saved` carries over which sections were open.
+function buildPane(saved) {
+if (pane) { try { pane.dispose(); } catch (e) {} }
+paneFolders = [];
 const mobile = window.matchMedia('(max-width: 700px)').matches;
-const pane = new Pane({ container: $('bgcontrols'), title: 'Settings', expanded: !mobile });
-const folder = (title) => pane.addFolder({ title, expanded: false });
+pane = new Pane({ container: $('bgcontrols'), title: 'Settings', expanded: saved ? saved.expanded : !mobile });
+const folder = (title) => {
+	const f = pane.addFolder({ title, expanded: saved ? !!saved.folders[paneFolders.length] : false });
+	paneFolders.push(f);
+	return f;
+};
 
 const fBg = folder('Background');
 fBg.addBinding(state, 'image', { label: 'Image', options: imageOptions });
@@ -220,7 +272,7 @@ fBg.addBinding(state, 'size', { label: 'Fit', options: {
 	'Cover (fill, crop)': 'cover', 'Contain (whole image)': 'contain', 'Stretch to fit': '100% 100%',
 	'Fit width': '100% auto', 'Fit height': 'auto 100%', 'Original size': 'auto', 'Custom zoom': 'zoom'
 } });
-const bZoom = fBg.addBinding(state, 'zoom', { label: 'Zoom %', min: 20, max: 300, step: 5 });
+bZoom = fBg.addBinding(state, 'zoom', { label: 'Zoom %', min: 20, max: 300, step: 5 });
 fBg.addBinding(state, 'x', { label: 'Anchor X %', min: 0, max: 100, step: 1 });
 fBg.addBinding(state, 'y', { label: 'Anchor Y %', min: 0, max: 100, step: 1 });
 fBg.addBinding(state, 'repeat', { label: 'Repeat', options: {
@@ -236,11 +288,12 @@ fTitle.addBinding(state, 'font', { label: 'Font', options: fontOptions });
 fTitle.addBinding(state, 'title', { label: 'Size %', min: 50, max: 250, step: 5 });
 fTitle.addBinding(state, 'titleanchor', { label: 'Anchor', options: { 'Left': 'left', 'Center': 'center', 'Right': 'right' } });
 fTitle.addBinding(state, 'titlecolor', { label: 'Color', options: { 'Dark green': 'green', 'White': 'white', 'Custom': 'custom' } });
-const bTitleCustom = fTitle.addBinding(state, 'titlecustom', { label: 'Custom color' });
+bTitleCustom = fTitle.addBinding(state, 'titlecustom', { label: 'Custom color' });
 fTitle.addBinding(state, 'logo', { label: 'Logo size px', min: 0, max: 200, step: 2 });
 fTitle.addBinding(state, 'hidelogo', { label: 'Hide logo' });
 
 const fNav = folder('Navbar');
+fNav.addBinding(state, 'navfont', { label: 'Font', options: { 'Default (site font)': 'default', ...fontOptions } });
 fNav.addBinding(state, 'nav', { label: 'Links size %', min: 50, max: 250, step: 5 });
 fNav.addBinding(state, 'wholebar', { label: 'Whole bar bg' });
 
@@ -255,8 +308,23 @@ fBox.addBinding(state, 'boxy', { label: 'Y (vw)', min: -30, max: 30, step: 0.5 }
 fBox.addBinding(state, 'box', { label: 'Width px', min: 280, max: 1000, step: 10 });
 fBox.addBinding(state, 'boxtext', { label: 'Text size %', min: 50, max: 250, step: 5 });
 
+const fContent = folder('Content');
+const contentFontOptions = { 'Default (site font)': 'default', ...fontOptions };
+fContent.addBinding(state, 'headingfont', { label: 'Heading font', options: contentFontOptions });
+fContent.addBinding(state, 'textfont', { label: 'Text font', options: contentFontOptions });
+fContent.addBinding(state, 'contenttextsize', { label: 'Text size %', min: 50, max: 200, step: 5 });
+fContent.addBinding(state, 'contentopacity', { label: 'Background opacity %', min: 0, max: 100, step: 1 });
+fContent.addBinding(state, 'cardopacity', { label: 'Card opacity %', min: 0, max: 100, step: 1 });
+fContent.addBinding(state, 'textcolor', { label: 'Text color' });
+fContent.addBinding(state, 'headingcolor', { label: 'Heading color' });
+fContent.addBinding(state, 'boldheadings', { label: 'Bold headings' });
+fContent.addBinding(state, 'modalityheader', { label: 'Modality header bg' });
+fContent.addBinding(state, 'modalityheaderopacity', { label: 'Modality header opacity %', min: 0, max: 100, step: 1 });
+fContent.addBinding(state, 'modalityradius', { label: 'Modality corner radius px', min: 0, max: 60, step: 1 });
+
 const fGlobal = folder('Global');
 fGlobal.addBinding(state, 'ui', { label: 'UI scale %', min: 50, max: 200, step: 5 });
+fGlobal.addBinding(state, 'noanim', { label: 'No slide-in anim' });
 const copyBtn = pane.addButton({ title: 'Copy settings as JSON' });
 copyBtn.on('click', async () => {
 	const json = JSON.stringify(state, null, 2);
@@ -274,11 +342,14 @@ copyBtn.on('click', async () => {
 	setTimeout(() => { copyBtn.title = 'Copy settings as JSON'; }, 1500);
 });
 pane.addButton({ title: 'Reset all to defaults' }).on('click', () => {
+	if (!confirm('Reset all settings to their defaults?')) return;
 	Object.assign(state, defaults);
 	pane.refresh();
 	apply();
 });
 pane.on('change', apply);
+}
+buildPane();
 
 $('navtoggle').addEventListener('click', () => {
 	const open = $('landingnav').classList.toggle('open');
@@ -313,17 +384,48 @@ lightbox.addEventListener('wheel', (e) => {
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeLightbox(); });
 
 // Scroll reveal for content pages
+const pending = new WeakSet();
 const observer = new IntersectionObserver((entries) => {
 	entries.forEach((entry) => {
 		if (entry.isIntersecting) {
 			entry.target.classList.add('is-visible');
 			observer.unobserve(entry.target);
+			pending.delete(entry.target);
 		}
 	});
 }, { threshold: 0.2 });
-document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+function observeReveals() {
+	document.querySelectorAll('.reveal').forEach((el) => {
+		if (el.classList.contains('is-visible') || pending.has(el)) return;
+		pending.add(el);
+		observer.observe(el);
+	});
+}
+observeReveals();
 
 apply();
+
+// Hot reload (the dev server morphs the page in place without re-running this script) resets
+// the background styles, theme variables and classes, empties the settings panel and drops
+// reveal classes. Detect that and put everything back.
+let restoreQueued = false;
+function restoreAfterReload() {
+	restoreQueued = false;
+	const panelLost = !$('bgcontrols').firstChild;
+	const stylesLost = !$('bg').style.backgroundImage || !document.documentElement.style.getPropertyValue('--ui');
+	const fontsLost = !fontStyle.isConnected;
+	const revealLost = [...document.querySelectorAll('.reveal')].some((el) => !el.classList.contains('is-visible') && !pending.has(el));
+	if (!(panelLost || stylesLost || fontsLost || revealLost)) return;
+	if (fontsLost) document.head.appendChild(fontStyle);
+	if (panelLost) buildPane({ expanded: pane.expanded, folders: paneFolders.map((f) => f.expanded) });
+	apply();
+	observeReveals();
+}
+new MutationObserver(() => {
+	if (restoreQueued) return;
+	restoreQueued = true;
+	requestAnimationFrame(restoreAfterReload);
+}).observe(document.documentElement, { childList: true, subtree: true, attributes: true, attributeFilter: ['style', 'class'] });
 </script>
 </body>
 </html>

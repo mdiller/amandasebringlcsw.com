@@ -5,6 +5,12 @@ title: Contact Me
 
 <div class="contact-page">
 
+<aside class="contact-welcome">
+	<p>I look forward to connecting with you</p>
+</aside>
+
+<div class="contact-main">
+
 <div class="contact-reason">
 	<label for="contact-reason-select">Why are you contacting me?</label>
 	<select id="contact-reason-select">
@@ -52,6 +58,23 @@ title: Contact Me
 	</div>
 
 	<div>
+		<label for="email">Email</label>
+		<input type="email" id="email" name="email" required>
+	</div>
+	<div>
+		<label for="phone">Phone number</label>
+		<input type="tel" id="phone" name="phone" required>
+	</div>
+
+	<div>
+		<label>Preferred method of contact</label>
+		<div class="radio-group">
+			<label><input type="radio" name="preferred-contact" value="email" checked> Email</label>
+			<label><input type="radio" name="preferred-contact" value="phone"> Phone</label>
+		</div>
+	</div>
+
+	<div>
 		<label>Are you reaching out for therapy for yourself or someone else?</label>
 		<div class="radio-group">
 			<label><input type="radio" name="reaching-out-for" value="myself" checked> Myself</label>
@@ -72,6 +95,8 @@ title: Contact Me
 
 	<button type="submit">Submit</button>
 </form>
+
+</div>
 
 <script>
 	(function () {

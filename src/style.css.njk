@@ -15,7 +15,7 @@ permalink: /style.css
 	--navbar-color: #96a797; /* #748b76; */
 	--background-color: var(--background-cream);
 	--callout-color: var(--background-sage-light);
-	--hr-color: var(--darksage-color);
+	--hr-color: #172315;
 	--headers-color: var(--darksage-color);
 }
 
@@ -128,7 +128,6 @@ h2 {
 	display: block;
 	top: 85px;
 	line-height: 40px;
-	border-bottom: 4px solid var(--headers-color);
 	white-space: nowrap;
 	width: fit-content;
 	margin: auto;
@@ -360,8 +359,30 @@ h2 {
 }
 
 .contact-page {
-	max-width: 525px;
+	display: grid;
+	grid-template-columns: 1fr minmax(0, 525px);
+	gap: 40px;
+	align-items: start;
+	max-width: 1000px;
 	margin: 0px auto;
+}
+
+.contact-welcome {
+	position: sticky;
+	top: 20px;
+	align-self: center;
+	padding: 40px 30px;
+	border-radius: var(--modality-radius, 16px);
+	background: rgba(20, 20, 20, 0.5);
+	text-align: center;
+	font-size: 2.25rem;
+	font-weight: 700;
+	line-height: 1.25;
+	color: white;
+}
+
+.contact-welcome p {
+	margin: 0;
 }
 
 .contact-reason {
@@ -402,6 +423,8 @@ h2 {
 }
 
 .consultation-form input[type="text"],
+.consultation-form input[type="email"],
+.consultation-form input[type="tel"],
 .consultation-form textarea {
 	width: 100%;
 	padding: 8px 10px;
@@ -488,6 +511,14 @@ h1, h2, #navbar {
 	.service-block.reverse {
 		flex-direction: column;
 	}
+	.contact-page {
+		grid-template-columns: 1fr;
+	}
+	.contact-welcome {
+		position: static;
+		font-size: 1.75rem;
+		padding: 24px 20px;
+	}
 	.service-image {
 		flex: none;
 		width: 60%;
@@ -505,6 +536,13 @@ h1, h2, #navbar {
 .reveal.is-visible {
 	opacity: 1;
 	transform: none;
+}
+
+/* Toggled from the settings panel */
+.no-anim .reveal {
+	opacity: 1 !important;
+	transform: none !important;
+	transition: none !important;
 }
 
 
