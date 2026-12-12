@@ -3,3 +3,4 @@ _site/
 ship.sh
 
 _temp/
+.astro/
