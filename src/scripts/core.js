@@ -14,7 +14,7 @@
 
 	const defaults = {
 		image: cfg.defaultImage, size: 'cover', zoom: 100, x: 17, y: 7,
-		repeat: 'no-repeat', shade: 9, title: 145, logo: 72, ui: 105, nav: 140, anchor: 'bottom-left', boxx: 3, boxy: 3, boxtext: 130, box: 810, font: 'Georgia', color: '#222222', flipx: true, hidelogo: true, flipy: false, titleanchor: 'right', titlecolor: 'green', titlecustom: '#2b3f33', wholebar: false, contentopacity: 80, cardopacity: 60, textcolor: '#dcdcdc', headingcolor: '#ffffff', noanim: true, modalityheader: '#000000', modalityheaderopacity: 30, modalityradius: 16, headingfont: 'Palatino', textfont: 'Garamond', navfont: 'Palatino', contenttextsize: 120, boldheadings: false
+		repeat: 'no-repeat', shade: 9, title: 145, logo: 72, ui: 105, nav: 140, anchor: 'bottom-left', boxx: 3, boxy: 3, boxtext: 120, box: 780, font: 'Georgia', color: '#222222', flipx: true, hidelogo: true, flipy: false, titleanchor: 'right', titlecolor: 'green', titlecustom: '#2b3f33', wholebar: false, contentopacity: 80, cardopacity: 60, textcolor: '#dcdcdc', headingcolor: '#ffffff', noanim: true, modalityheader: '#000000', modalityheaderopacity: 30, modalityradius: 16, headingfont: 'Palatino', textfont: 'Garamond', navfont: 'Palatino', contenttextsize: 120, boldheadings: false
 	};
 	const systemFonts = {
 		'Arial': 'Arial, sans-serif', 'Helvetica': 'Helvetica, Arial, sans-serif', 'Verdana': 'Verdana, sans-serif',
@@ -96,10 +96,18 @@
 		try { localStorage.setItem('bgState', JSON.stringify(state)); } catch (e) {}
 	}
 
+	// Below 1750px (but not mobile, which uses the hamburger menu) the navbar scales down with the viewport width.
+	function fitNav() {
+		const w = document.documentElement.clientWidth;
+		document.documentElement.style.setProperty('--nav-fit', w < 1750 && w > 700 ? w / 1750 : 1);
+	}
+	window.addEventListener('resize', fitNav);
+
 	window.__site = { state, defaults, fonts, systemFonts, images, apply, hooks };
 	apply();
+	fitNav();
 
 	// Navigating between pages swaps the <html> element's attributes, which wipes the theme
 	// variables set above. Re-apply right after the swap, before the new page is painted.
-	document.addEventListener('astro:after-swap', apply);
+	document.addEventListener('astro:after-swap', () => { apply(); fitNav(); });
 })();

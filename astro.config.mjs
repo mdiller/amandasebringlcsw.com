@@ -10,4 +10,6 @@ export default defineConfig({
 	trailingSlash: 'always',
 	build: { format: 'directory' },
 	devToolbar: { enabled: false },
+	// Listen on all interfaces so the dev server is reachable over the LAN.
+	server: { host: true },
 });

@@ -14,7 +14,7 @@
 	--navbar-color: #96a797; /* #748b76; */
 	--background-color: var(--background-cream);
 	--callout-color: var(--background-sage-light);
-	--hr-color: #172315;
+	--hr-color: var(--background-cream);
 	--headers-color: var(--darksage-color);
 }
 
@@ -43,11 +43,29 @@ h2 {
 }
 
 .about-sectiontop img {
-	width: 300px !important;
+	width: 255px !important;
 }
 
 .about-sectiontop p {
-	margin:  0px 50px;
+	margin:  0px 0px 0px 50px;
+}
+
+/* Shared (desktop + mobile). Doubled selector so it beats .service-block, which is defined further down. */
+.service-block.about-sectiontop {
+	margin-top: 15px;
+	padding-top: 0;
+}
+
+@media (min-width: 769px) {
+	.about-sectiontop {
+		gap: 0 !important;
+		padding-left: 50px !important;
+		padding-right: 50px !important;
+	}
+	.about-sectiontop p {
+		margin-right: 25px;
+		font-size: 1.1em;
+	}
 }
 
 .service-block {
@@ -108,7 +126,8 @@ h2 {
 
 .contact-page {
 	display: grid;
-	grid-template-columns: 1fr minmax(0, 525px);
+	grid-template-columns: minmax(0, 525px);
+	justify-content: center;
 	gap: 40px;
 	align-items: start;
 	max-width: 1000px;
@@ -234,9 +253,23 @@ h1, h2 {
 		font-size: 1.75rem;
 		padding: 24px 20px;
 	}
+	/* Stacked layout: the image is centered and never wider than its container (#pagebox width minus padding). */
 	.service-image {
 		flex: none;
-		width: 60%;
+		width: 100%;
+		max-width: 350px;
+		margin: 0 auto;
+	}
+	.about-sectiontop p {
+		margin-left: 0;
+		margin-right: 0;
+	}
+	.service-image img,
+	.officeimg,
+	.bearimg img,
+	.about-sectiontop img {
+		width: 100% !important;
+		height: auto;
 	}
 }
 
@@ -263,6 +296,31 @@ h1, h2 {
 section.callout {
 	padding: 1em 2em;
 	background: var(--callout-color);
+}
+
+/* Pricing page: insurance + rates lists side by side in callout boxes (stacked on mobile) */
+.price-boxes {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 20px;
+	margin: 25px 0;
+}
+/* The box is the card and the h4 is a darker header strip across its top, like the modality cards on the My Approach page */
+.price-boxes section.callout {
+	border-radius: var(--modality-radius, 16px);
+	overflow: hidden;
+	padding: 0 0 1em;
+}
+.price-boxes h4 {
+	text-align: center;
+	margin: 0;
+	padding: 10px;
+	background: var(--modality-header-bg, #172315);
+}
+.price-boxes section.callout > :not(h4) { margin-left: 2em; margin-right: 2em; }
+.price-boxes section.callout > :last-child { margin-bottom: 0; }
+@media only screen and (max-width: 768px) {
+	.price-boxes { grid-template-columns: 1fr; }
 }
 
 .citation {
@@ -367,27 +425,30 @@ body { background: transparent; }
 
 #landingnav {
 	display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap;
-	margin-top: 20px;
-	gap: 10px 30px; padding: calc(11px * var(--ui, 1)) 0 calc(11px * var(--ui, 1)) calc(40px * var(--ui, 1));
+	/* --nav-fit (set in core.js) is 1 above 1750px and shrinks with the viewport below it; fold it into the user's --ui / --nav-scale for the navbar only. */
+	--nav-ui: calc(var(--ui, 1) * var(--nav-fit, 1));
+	--nav-sc: calc(var(--nav-scale, 1) * var(--nav-fit, 1));
+	margin-top: calc(20px * var(--nav-fit, 1));
+	gap: calc(10px * var(--nav-fit, 1)) calc(30px * var(--nav-fit, 1)); padding: calc(11px * var(--nav-ui)) 0 calc(11px * var(--nav-ui)) calc(40px * var(--nav-ui));
 }
-#landingnav .site { flex: 1 1 auto; justify-content: flex-end; padding-right: calc(24px * var(--ui, 1)); display: flex; align-items: center; gap: 12px; color: var(--title-color, #2b3f33); text-decoration: none; font-size: calc(1.68rem * var(--title-scale, 1) * var(--ui, 1)); font-weight: 400; font-family: var(--title-font, Arial, sans-serif); }
+#landingnav .site { flex: 1 1 auto; justify-content: flex-end; padding-right: calc(24px * var(--nav-ui)); display: flex; align-items: center; gap: calc(12px * var(--nav-fit, 1)); color: var(--title-color, #2b3f33); text-decoration: none; font-size: calc(1.68rem * var(--title-scale, 1) * var(--nav-ui)); font-weight: 400; font-family: var(--title-font, Arial, sans-serif); }
 #landingnav[data-title=left] .site { justify-content: flex-start; padding-right: 0; }
 #landingnav[data-title=center] .site { justify-content: center; padding-right: 0; }
 #landingnav.hidelogo .site img { display: none; }
-#landingnav .site img { height: calc(var(--logo-size, 48) * var(--ui, 1) * 1px); width: auto; display: block; }
+#landingnav .site img { height: calc(var(--logo-size, 48) * var(--nav-ui) * 1px); width: auto; display: block; }
 #landingnav .links {
-	display: flex; flex-wrap: wrap; gap: 6px calc(24px * var(--nav-scale, 1));
+	display: flex; flex-wrap: wrap; gap: calc(6px * var(--nav-fit, 1)) calc(24px * var(--nav-sc));
 	background: rgba(20, 20, 20, 0.6); backdrop-filter: blur(4px);
-	border-radius: calc(12px * var(--ui, 1)) 0 0 calc(12px * var(--ui, 1)); padding: calc(18px * var(--ui, 1)) calc(60px * var(--ui, 1)) calc(18px * var(--ui, 1)) calc(32px * var(--ui, 1));
+	border-radius: calc(12px * var(--nav-ui)) 0 0 calc(12px * var(--nav-ui)); padding: calc(18px * var(--nav-ui)) calc(60px * var(--nav-ui)) calc(18px * var(--nav-ui)) calc(32px * var(--nav-ui));
 }
 #landingnav .links a {
-	color: white; text-decoration: none; font-size: calc(0.95rem * var(--nav-scale, 1) * var(--ui, 1)); padding: calc(4px * var(--nav-scale, 1)) 0;
+	color: white; text-decoration: none; font-size: calc(0.95rem * var(--nav-sc) * var(--ui, 1)); padding: calc(4px * var(--nav-sc)) 0;
 	border-bottom: 2px solid transparent; font-family: var(--nav-font, inherit);
 }
 #landingnav .links a:hover, #landingnav .links a.active { border-bottom-color: white; }
 #landingnav.wholebar {
 	background: rgba(20, 20, 20, 0.6); backdrop-filter: blur(4px);
-	padding: calc(18px * var(--ui, 1)) calc(40px * var(--ui, 1));
+	padding: calc(18px * var(--nav-ui)) calc(40px * var(--nav-ui));
 }
 #landingnav.wholebar .links { background: none; backdrop-filter: none; border-radius: 0; padding: 0; }
 #navtoggle { display: none; background: none; border: 0; color: white; cursor: pointer; padding: 4px; }
@@ -432,17 +493,20 @@ body { background: transparent; }
 	background: rgba(20, 20, 20, 0.6); backdrop-filter: blur(4px);
 	text-align: left;
 }
-#hero h1 { font-family: Arial, sans-serif; font-size: calc(clamp(1.3rem, 2.2vw, 1.7rem) * var(--boxtext-scale, 1) * var(--ui, 1)); line-height: 1.35; margin: 0 0 calc(24px * var(--ui, 1)); }
+#hero h1 { font-family: Arial, sans-serif;font-size: calc(clamp(1.3rem, 2.2vw, 1.7rem) * var(--boxtext-scale, 1) * var(--ui, 1)); line-height: 1.35; margin: 0 0 calc(24px * var(--ui, 1)); }
 #hero p { font-size: 1.05rem; margin: 0 0 24px; }
 #hero .btn {
-	display: inline-block; color: white; text-decoration: none; font-size: calc(1rem * var(--ui, 1)); padding: calc(12px * var(--ui, 1)) calc(28px * var(--ui, 1)); border: 2px solid white;
+	display: block; width: fit-content; margin: 0 auto; color: white; text-decoration: none; font-size: calc(1rem * var(--ui, 1) * 1.25); padding: calc(12px * var(--ui, 1)) calc(28px * var(--ui, 1)); border: 2px solid white;
 	font-weight: 700; letter-spacing: 0.04em; transition: background 0.2s, color 0.2s;
 }
 #hero .btn:hover { background: white; color: #333; }
 @media (max-width: 700px) {
 	#hero { left: 12px !important; right: 12px !important; bottom: 12px !important; top: auto !important; transform: none !important; width: auto; max-width: none; padding: 24px; }
+	#hero h1 { font-size: calc(clamp(1.3rem, 2.2vw, 1.7rem) * var(--boxtext-scale, 1) * var(--ui, 1) * 0.75); }
+	#hero h1 { margin-bottom: calc(12px * var(--ui, 1)); }
+	#hero .btn { font-size: calc(1rem * var(--ui, 1) * 0.75); }
 	#landingnav, #landingnav.wholebar { position: relative; padding: 16px 0; }
-	#landingnav .site { flex-basis: 100%; justify-content: center !important; padding: 0 52px !important; }
+	#landingnav .site { flex-basis: 100%; justify-content: center !important; padding: 0 52px !important; font-size: calc(1.68rem * var(--title-scale, 1) * var(--nav-ui) * 0.5); }
 	#navtoggle { display: block; position: absolute; top: 14px; right: 12px; }
 	#landingnav .links, #landingnav.wholebar .links {
 		display: none; flex-direction: column; width: 100%; margin: 0; gap: 4px;
