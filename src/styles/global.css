@@ -245,8 +245,21 @@ h1, h2 {
 	.service-block.reverse {
 		flex-direction: column;
 	}
+	/* minmax(0, 1fr) so the column can't grow past the screen; 1fr alone has an auto minimum equal to its widest content */
 	.contact-page {
-		grid-template-columns: 1fr;
+		grid-template-columns: minmax(0, 1fr);
+	}
+	h2 {
+		white-space: normal;
+		text-align: center;
+	}
+	/* 16px stops iOS from zooming the page in when a field is focused */
+	.consultation-form input[type="text"],
+	.consultation-form input[type="email"],
+	.consultation-form input[type="tel"],
+	.consultation-form textarea,
+	.contact-reason select {
+		font-size: 1rem;
 	}
 	.contact-welcome {
 		position: static;
@@ -460,6 +473,13 @@ body { background: transparent; }
 	font-size: calc(1rem * var(--ui, 1) * var(--content-text-scale, 1)); color: var(--content-text, #dcdcdc);
 }
 #pagebox { font-family: var(--content-text-font, Open Sans, Lato, Arial, sans-serif); }
+/* Normalize the gap between the top of the box and the first thing on every page: the box padding is the only space.
+   Pages start with an h2/h3, a service-block or the contact grid, each with different default margins/padding. */
+#pagebox > :first-child { margin-top: 0; padding-top: 0; }
+#pagebox > :first-child > :first-child { margin-top: 0; }
+#pagebox > h2:first-child, #pagebox > h3:first-child { line-height: 1.2; }
+#pagebox .contact-main > .contact-reason:first-child { margin-top: 0; }
+.approach-text { padding: 0 80px; }
 #pagebox h1, #pagebox h2 { font-family: var(--content-heading-font, Arial, Helvetica, sans-serif); }
 #pagebox h3, #pagebox h4 { font-family: var(--content-heading-font, inherit); }
 #pagebox h1, #pagebox h2, #pagebox h3, #pagebox h4 { font-weight: var(--content-heading-weight, 400); color: var(--content-heading, white); border-color: var(--content-heading, white); }
@@ -505,15 +525,22 @@ body { background: transparent; }
 	#hero h1 { font-size: calc(clamp(1.3rem, 2.2vw, 1.7rem) * var(--boxtext-scale, 1) * var(--ui, 1) * 0.75); }
 	#hero h1 { margin-bottom: calc(12px * var(--ui, 1)); }
 	#hero .btn { font-size: calc(1rem * var(--ui, 1) * 0.75); }
-	#landingnav, #landingnav.wholebar { position: relative; padding: 16px 0; }
-	#landingnav .site { flex-basis: 100%; justify-content: center !important; padding: 0 52px !important; font-size: calc(1.68rem * var(--title-scale, 1) * var(--nav-ui) * 0.5); }
-	#navtoggle { display: block; position: absolute; top: 14px; right: 12px; }
+	#landingnav, #landingnav.wholebar {
+		position: relative; z-index: 50; margin-top: 0; padding: 22px 0;
+		background: rgba(20, 20, 20, 0.6); backdrop-filter: blur(4px);
+	}
+	#landingnav .site { flex-basis: 100%; justify-content: center !important; padding: 0 52px !important; color: white !important; font-size: calc(1.68rem * var(--title-scale, 1) * var(--nav-ui) * 0.5); }
+	/* Vertically centered in the bar and out of the flow, so it never adds height */
+	#navtoggle { display: block; position: absolute; top: 50%; right: 0; padding: 16px; transform: translateY(-50%); }
+	/* The open menu overlays the page below the bar instead of pushing it down */
 	#landingnav .links, #landingnav.wholebar .links {
-		display: none; flex-direction: column; width: 100%; margin: 0; gap: 4px;
-		border-radius: 0; padding: 12px 24px; background: rgba(20, 20, 20, 0.6); backdrop-filter: blur(4px);
+		display: none; flex-direction: column; margin: 0; gap: 4px;
+		position: absolute; top: 100%; left: 0; right: 0;
+		border-radius: 0 0 12px 12px; padding: 12px 24px; background: #000; backdrop-filter: none;
 	}
 	#landingnav.open .links { display: flex; }
 	#pagebox { padding: 20px; }
+	.approach-text { padding: 0; }
 }
 
 #bgcontrols {
