@@ -1,0 +1,7 @@
+{
+	"contact": {
+		"from": "noreply@example.com",
+		"to": "amanda@example.com",
+		"rate_limit_per_hour": 5
+	}
+}

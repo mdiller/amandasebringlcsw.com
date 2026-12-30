@@ -3,7 +3,11 @@ import Layout from '../layouts/Layout.astro';
 import { url, asset } from '../lib/url';
 ---
 
-<Layout title="My Therapy Approach" pagebox>
+<Layout
+	title="My Therapy Approach"
+	description="Amanda Sebring's therapy approach in Beaverton, Oregon: DBT, ACT, Collaborative Problem Solving and Motivational Interviewing, grounded in relationship and compassion."
+	pagebox
+>
 	<div class="approach-text">
 		<h3 style="text-align: center;">
 			My Beliefs about mental health and healing:
@@ -192,4 +196,6 @@ import { url, asset } from '../lib/url';
 			Miller, W. R., & Rollnick, S. (2012). <i>Motivational interviewing: Helping people change</i>. Guilford press. 
 		</p>
 	</section>
+
+	<h1 class="sr-only">My Therapy Approach</h1>
 </Layout>

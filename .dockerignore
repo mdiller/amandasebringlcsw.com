@@ -1,0 +1,11 @@
+.git
+node_modules
+_site
+_temp
+.astro
+ship.sh
+client_secret*.json
+gmail_token.json
+secrets/
+scripts
+.venv

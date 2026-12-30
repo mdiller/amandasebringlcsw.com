@@ -14,8 +14,22 @@ interface Props {
 	title: string;
 	// Wrap the page in the dark content box (every page except the home page)
 	pagebox?: boolean;
+	// Shown in search results and link previews (aim for ~150 characters)
+	description?: string;
+	// Keep the page out of search engines (the 404 page)
+	noindex?: boolean;
 }
-const { title, pagebox = false } = Astro.props;
+const {
+	title,
+	pagebox = false,
+	description = 'Mental health counseling for adolescents and young adults in Beaverton, Oregon.',
+	noindex = false,
+} = Astro.props;
+
+// Always the real domain, whichever host served the page, so duplicates (wip., www.) point to one URL
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const socialImage = new URL(asset('/images/logo.png'), Astro.site).href;
+const fullTitle = `${title} | Amanda Sebring, LCSW`;
 
 // Background photos for the settings panel: whatever is in public/images/background
 const images = fs
@@ -23,7 +37,11 @@ const images = fs
 	.filter((f) => /\.(jpe?g|png|webp)$/i.test(f))
 	.sort((a, b) => a.localeCompare(b));
 
+// Build with PUBLIC_SETTINGS=false to ship the site without the settings panel (see sites.json)
+const settings = import.meta.env.PUBLIC_SETTINGS !== 'false';
+
 const siteConfig = {
+	settings,
 	base: url('').replace(/\/$/, ''),
 	images,
 	defaultImage: 'pexels-jake-pnw-1757588.jpg',
@@ -47,11 +65,19 @@ const links = [
 	<head>
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-		<title>{title} | Amanda Sebring, LCSW</title>
+		<title>{fullTitle}</title>
+		<meta name="description" content={description} />
+		<link rel="canonical" href={canonical} />
+		{noindex && <meta name="robots" content="noindex" />}
 		<link rel="icon" type="image/png" href={asset('/images/logo.png')} />
 		<link href="https://fonts.googleapis.com/css?family=Open+Sans|Lato" rel="stylesheet" />
-		<meta property="og:title" content="Amanda Sebring, LCSW" />
-		<meta property="og:description" content="Mental health counselor for adolescents and adults" />
+		<meta property="og:type" content="website" />
+		<meta property="og:site_name" content="Amanda Sebring, LCSW, LLC" />
+		<meta property="og:title" content={fullTitle} />
+		<meta property="og:description" content={description} />
+		<meta property="og:url" content={canonical} />
+		<meta property="og:image" content={socialImage} />
+		<meta name="twitter:card" content="summary" />
 		<style is:inline set:html={ttFontFaceCss()}></style>
 		<ClientRouter />
 	</head>
@@ -89,7 +115,7 @@ const links = [
 		}
 
 		<div id="lightbox" transition:persist="lightbox"><img alt="" /></div>
-		<div id="bgcontrols" transition:persist="controls"></div>
+		{settings && <div id="bgcontrols" transition:persist="controls"></div>}
 
 		<script is:inline set:html={coreScript}></script>
 		<script>

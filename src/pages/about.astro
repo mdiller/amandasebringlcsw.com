@@ -3,8 +3,12 @@ import Layout from '../layouts/Layout.astro';
 import { url, asset } from '../lib/url';
 ---
 
-<Layout title="About Me" pagebox>
-	<h2>About Me</h2>
+<Layout
+	title="About Me"
+	description="Meet Amanda Sebring, LCSW, a licensed clinical social worker in Beaverton, Oregon with over 13 years of experience supporting adolescents, young adults and families."
+	pagebox
+>
+	<h1 class="page-title">About Me</h1>
 
 
 	<div class="service-block about-sectiontop">
@@ -19,7 +23,7 @@ import { url, asset } from '../lib/url';
 			</p>
 		</div>
 		<div class="service-image">
-			<img src={asset('/images/amanda_1.jpg')} alt="">
+			<img src={asset('/images/amanda_1.jpg')} alt="Amanda Sebring, LCSW, smiling outdoors in front of greenery">
 		</div>
 	</div>
 

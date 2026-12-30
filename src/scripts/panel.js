@@ -115,7 +115,7 @@ hooks.push((s) => {
 	if (bZoom) bZoom.disabled = s.size !== 'zoom';
 });
 
-buildPane();
+if (window.__siteConfig.settings) buildPane();
 apply();
 
 // Tweakpane adds its stylesheet to <head>, and the page navigation replaces <head> contents

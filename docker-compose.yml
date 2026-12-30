@@ -1,0 +1,15 @@
+services:
+  web:
+    build: .
+    restart: unless-stopped
+    # Loopback only: the host's nginx terminates TLS and proxies to this (see deploy/nginx.example.conf)
+    ports:
+      - "127.0.0.1:8090:8080"
+    environment:
+      CONFIG_PATH: /run/secrets/config.json
+      GMAIL_TOKEN_PATH: /run/secrets/gmail_token.json
+    volumes:
+      # config.json and gmail_token.json, see docs/secrets.md. The whole folder, not single files: if they aren't
+      # there yet the site still starts and the contact form reports itself unavailable (a missing single-file
+      # mount would stop the container instead).
+      - ./secrets:/run/secrets:ro

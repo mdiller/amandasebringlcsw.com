@@ -27,7 +27,10 @@
 
 	const $ = (id) => document.getElementById(id);
 	let state = { ...defaults };
-	try { state = { ...defaults, ...JSON.parse(localStorage.getItem('bgState') || '{}') }; } catch (e) {}
+	// With the settings panel disabled (PUBLIC_SETTINGS=false) everyone gets the defaults and nothing is read from or saved to localStorage
+	if (cfg.settings) {
+		try { state = { ...defaults, ...JSON.parse(localStorage.getItem('bgState') || '{}') }; } catch (e) {}
+	}
 	if (!images.includes(state.image)) state.image = defaults.image;
 	const validFont = (f) => f === 'default' || fonts.includes(f) || f in systemFonts;
 	const fontCss = (f) => systemFonts[f] || `"TTC ${f}", Arial, sans-serif`;
@@ -93,7 +96,9 @@
 		root.style.setProperty('--logo-size', state.logo);
 		root.style.setProperty('--box-width', state.box);
 		hooks.forEach((fn) => fn(state));
-		try { localStorage.setItem('bgState', JSON.stringify(state)); } catch (e) {}
+		if (cfg.settings) {
+			try { localStorage.setItem('bgState', JSON.stringify(state)); } catch (e) {}
+		}
 	}
 
 	// Below 1750px (but not mobile, which uses the hamburger menu) the navbar scales down with the viewport width.

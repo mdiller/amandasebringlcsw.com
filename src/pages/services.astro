@@ -3,7 +3,11 @@ import Layout from '../layouts/Layout.astro';
 import { url, asset } from '../lib/url';
 ---
 
-<Layout title="Services" pagebox>
+<Layout
+	title="Services"
+	description="Individual therapy, family therapy and licensure supervision with Amanda Sebring, LCSW in Beaverton, Oregon, for adolescents and young adults."
+	pagebox
+>
 	<div class="service-block">
 		<div class="service-text reveal--left reveal">
 			<h3>Individual Therapy</h3>
@@ -17,7 +21,7 @@ import { url, asset } from '../lib/url';
 			</p>
 		</div>
 		<div class="service-image">
-			<img class="officeimg" src={asset('/images/office_cropped.jpg')} alt="">
+			<img class="officeimg" src={asset('/images/office_cropped.jpg')} alt="Therapy office with a light gray leather couch, coffee table, armchair, bookshelf and plants in soft natural light">
 			<div class="caption">
 				<span>My Office</span>
 			</div>
@@ -41,7 +45,7 @@ import { url, asset } from '../lib/url';
 			</p>
 		</div>
 		<div class="service-image bearimg">
-			<img src={asset('/images/bear.jpg')} alt="">
+			<img src={asset('/images/bear.jpg')} alt="Mother bear and two cubs huddled together at dusk with snowy mountains behind">
 		</div>
 	</div>
 
@@ -58,4 +62,6 @@ import { url, asset } from '../lib/url';
 			</p>
 		</div>
 	</div>
+
+	<h1 class="sr-only">Therapy Services</h1>
 </Layout>

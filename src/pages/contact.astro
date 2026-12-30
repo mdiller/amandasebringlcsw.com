@@ -3,7 +3,12 @@ import Layout from '../layouts/Layout.astro';
 import { url, asset } from '../lib/url';
 ---
 
-<Layout title="Contact Me" pagebox>
+<Layout
+	title="Contact Me"
+	description="Book a free 15-minute consultation or ask about licensure supervision with Amanda Sebring, LCSW in Beaverton, Oregon."
+	pagebox
+>
+	<h1 class="sr-only">Contact Me</h1>
 	<div class="contact-page">
 
 	<div class="contact-main">
@@ -35,12 +40,13 @@ import { url, asset } from '../lib/url';
 
 	<hr class="service-divider">
 
-	<!--
-		TODO: this form has no submission backend wired up yet - see chat for the
-		options/decision needed (Formspree, Netlify Forms, a mailto fallback, etc.)
-		before this can actually deliver submissions anywhere.
-	-->
+	<!-- Submissions are POSTed as JSON to /api/contact, handled by server/app.py, which emails them to Amanda -->
 	<form class="consultation-form">
+		<!-- Honeypot: hidden from people; bots fill it in and the server drops the message -->
+		<div class="form-trap" aria-hidden="true">
+			<label for="website">Website</label>
+			<input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
+		</div>
 		<div>
 			<label for="first-name">First name</label>
 			<input type="text" id="first-name" name="first-name" required>
@@ -87,12 +93,15 @@ import { url, asset } from '../lib/url';
 		</div>
 
 		<button type="submit">Submit</button>
+		<div class="form-status" id="form-status" role="status" hidden></div>
 	</form>
 
 	</div>
 
 	</div>
 	<script>
+		const endpoint = `${import.meta.env.BASE_URL}api/contact`;
+
 		const sectionIds = {
 			'licensure-supervision': 'licensure-supervision-section',
 			'scheduling': 'scheduling-section'
@@ -128,9 +137,43 @@ import { url, asset } from '../lib/url';
 					relationshipField.hidden = radio.value !== 'someone-else' || !radio.checked;
 				});
 			});
-			form.addEventListener('submit', (event) => {
+			form.addEventListener('submit', async (event) => {
 				event.preventDefault();
-				alert('Not implemented yet');
+				const button = form.querySelector('button[type="submit"]') as HTMLButtonElement;
+				const status = document.getElementById('form-status') as HTMLElement;
+				const showStatus = (message: string, ok: boolean) => {
+					status.textContent = message;
+					status.dataset.ok = String(ok);
+					status.hidden = false;
+				};
+				const reasonSelect = document.getElementById('contact-reason-select') as HTMLSelectElement;
+				const data = {
+					...Object.fromEntries(new FormData(form as HTMLFormElement)),
+					'contact-reason': reasonSelect.value,
+				};
+				button.disabled = true;
+				status.hidden = true;
+				try {
+					const response = await fetch(endpoint, {
+						method: 'POST',
+						headers: { 'Content-Type': 'application/json' },
+						body: JSON.stringify(data),
+					});
+					if (!response.ok) {
+						// The server's message is user-friendly (invalid field, rate limit, form unavailable, ...)
+						const body = await response.json().catch(() => ({}));
+						throw new Error(body.error || '');
+					}
+					(form as HTMLFormElement).reset();
+					relationshipField.hidden = true;
+					showStatus("Thank you! Your message was sent, and I'll be in touch soon.", true);
+				} catch (error) {
+					// A TypeError is the browser failing to reach the server at all ("Failed to fetch"), not a server message
+					const message = error instanceof Error && !(error instanceof TypeError) && error.message;
+					showStatus(message || 'Sorry, something went wrong sending your message. Please try again in a bit.', false);
+				} finally {
+					button.disabled = false;
+				}
 			});
 			document.getElementById('contact-reason-select')!.addEventListener('change', updateSections);
 			selectFromHash();

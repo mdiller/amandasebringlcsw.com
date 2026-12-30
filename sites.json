@@ -1,0 +1,15 @@
+{
+	"origin": "https://amandasebringlcsw.com",
+	"settings": true,
+	"sites": [
+		{
+			"hosts": ["amandasebringlcsw.com", "www.amandasebringlcsw.com"],
+			"serve": "placeholder"
+		},
+		{
+			"hosts": ["wip.amandasebringlcsw.com"],
+			"serve": "site",
+			"indexable": false
+		}
+	]
+}

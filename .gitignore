@@ -3,4 +3,10 @@ _site/
 ship.sh
 
 _temp/
+sites/
+__pycache__/
 .astro/
+client_secret*.json
+gmail_token.json
+secrets/
+.venv/
